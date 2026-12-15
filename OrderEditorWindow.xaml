@@ -1,0 +1,75 @@
+<Window x:Class="ShoeStore.OrderEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказ" Height="650" Width="700" MinHeight="600" MinWidth="620"
+        WindowStartupLocation="CenterOwner" Background="#F7F9F5" FontFamily="Segoe UI" FontSize="14">
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Margin" Value="4"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="7"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="MinHeight" Value="36"/>
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Padding" Value="6"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Background" Value="#70E000"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock x:Name="WindowTitle" Text="Добавление заказа" FontSize="27" FontWeight="Bold" Foreground="#26332B"/>
+            <TextBlock Text="Заполните сведения о заказе" Foreground="#718071"/>
+        </StackPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="190"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="Номер заказа" VerticalAlignment="Center" Margin="4"/>
+            <TextBox x:Name="OrderIdBox" Grid.Row="0" Grid.Column="1" IsReadOnly="True"/>
+            <TextBlock Grid.Row="1" Text="Артикул товара *" VerticalAlignment="Center" Margin="4"/>
+            <ComboBox x:Name="ArticleCombo" Grid.Row="1" Grid.Column="1" DisplayMemberPath="ProductName" SelectedValuePath="Article"/>
+            <TextBlock Grid.Row="2" Text="Количество *" VerticalAlignment="Center" Margin="4"/>
+            <TextBox x:Name="QuantityBox" Grid.Row="2" Grid.Column="1" Text="1"/>
+            <TextBlock Grid.Row="3" Text="Статус заказа *" VerticalAlignment="Center" Margin="4"/>
+            <ComboBox x:Name="StatusCombo" Grid.Row="3" Grid.Column="1"/>
+            <TextBlock Grid.Row="4" Text="Пункт выдачи *" VerticalAlignment="Center" Margin="4"/>
+            <StackPanel Grid.Row="4" Grid.Column="1">
+                <ComboBox x:Name="PickupPointCombo" DisplayMemberPath="Address" SelectedValuePath="PickupPointID"/>
+                <TextBlock x:Name="PickupPointHint" Margin="8,0,8,4" Foreground="#B00020" TextWrapping="Wrap" Visibility="Collapsed"/>
+            </StackPanel>
+            <TextBlock Grid.Row="5" Text="Покупатель *" VerticalAlignment="Center" Margin="4"/>
+            <StackPanel Grid.Row="5" Grid.Column="1">
+                <ComboBox x:Name="CustomerCombo" DisplayMemberPath="FullName" SelectedValuePath="CustomerID"/>
+                <TextBlock x:Name="CustomerHint" Margin="8,0,8,4" Foreground="#B00020" TextWrapping="Wrap" Visibility="Collapsed"/>
+            </StackPanel>
+            <TextBlock Grid.Row="6" Text="Дата заказа" VerticalAlignment="Center" Margin="4"/>
+            <DatePicker x:Name="OrderDatePicker" Grid.Row="6" Grid.Column="1"/>
+            <TextBlock Grid.Row="7" Text="Дата выдачи" VerticalAlignment="Center" Margin="4"/>
+            <DatePicker x:Name="DeliveryDatePicker" Grid.Row="7" Grid.Column="1"/>
+        </Grid>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="Отмена" Background="#DCE8D5" Click="Cancel_Click"/>
+            <Button x:Name="SaveButton" Content="Сохранить" Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

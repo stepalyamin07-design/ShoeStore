@@ -1,0 +1,84 @@
+<Window x:Class="ShoeStore.ProductEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Товар" Height="780" Width="850" MinHeight="700" MinWidth="760"
+        WindowStartupLocation="CenterOwner" Background="#F7F9F5" FontFamily="Segoe UI" FontSize="14">
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="BorderBrush" Value="#D5DED0"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="7"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="MinHeight" Value="36"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Background" Value="#70E000"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock x:Name="WindowTitle" Text="Добавление товара" FontSize="27" FontWeight="Bold" Foreground="#26332B"/>
+            <TextBlock Text="Заполните характеристики товара. Поля со списками выбираются из базы данных." Foreground="#718071" Margin="0,5,0,0"/>
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Grid.RowSpan="6" Grid.Column="0" Margin="0,0,12,0">
+                    <Border BorderBrush="#D5DED0" BorderThickness="1" Background="White" Padding="8">
+                        <Image x:Name="PhotoPreview" Width="200" Height="200" Stretch="Uniform"/>
+                    </Border>
+                    <Button Content="Выбрать изображение" Click="ChoosePhoto_Click"/>
+                    <Button Content="Убрать изображение" Background="#DCE8D5" Click="RemovePhoto_Click"/>
+                    <TextBlock Text="Изображение будет сохранено в папку приложения и уменьшено до 300 × 200 пикселей." TextWrapping="Wrap" Foreground="#718071" Margin="4,8"/>
+                </StackPanel>
+                <TextBlock x:Name="ArticleLabel" Grid.Row="0" Grid.Column="1" Text="Артикул" VerticalAlignment="Center" Margin="4"/>
+                <TextBox x:Name="ArticleBox" Grid.Row="0" Grid.Column="1" Margin="4" IsReadOnly="True"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="Наименование товара *" VerticalAlignment="Center" Margin="4"/>
+                <TextBox x:Name="NameBox" Grid.Row="1" Grid.Column="1" Margin="4"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="Категория *" VerticalAlignment="Center" Margin="4"/>
+                <ComboBox x:Name="CategoryCombo" Grid.Row="2" Grid.Column="1" DisplayMemberPath="CategoryName" SelectedValuePath="CategoryID"/>
+                <TextBlock Grid.Row="3" Grid.Column="1" Text="Описание" VerticalAlignment="Center" Margin="4"/>
+                <TextBox x:Name="DescriptionBox" Grid.Row="3" Grid.Column="1" Height="72" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"/>
+                <TextBlock Grid.Row="4" Grid.Column="1" Text="Производитель *" VerticalAlignment="Center" Margin="4"/>
+                <ComboBox x:Name="ManufacturerCombo" Grid.Row="4" Grid.Column="1" DisplayMemberPath="ManufacturerName" SelectedValuePath="ManufacturerID"/>
+                <TextBlock Grid.Row="5" Grid.Column="1" Text="Поставщик *" VerticalAlignment="Center" Margin="4"/>
+                <ComboBox x:Name="SupplierCombo" Grid.Row="5" Grid.Column="1" DisplayMemberPath="SupplierName" SelectedValuePath="SupplierID"/>
+                <TextBlock Grid.Row="6" Grid.Column="0" Text="Цена, руб. *" VerticalAlignment="Center" Margin="4"/>
+                <TextBox x:Name="PriceBox" Grid.Row="6" Grid.Column="1"/>
+                <TextBlock Grid.Row="7" Grid.Column="0" Text="Единица измерения *" VerticalAlignment="Center" Margin="4"/>
+                <TextBox x:Name="UnitBox" Grid.Row="7" Grid.Column="1"/>
+                <TextBlock Grid.Row="8" Grid.Column="0" Text="Количество на складе *" VerticalAlignment="Center" Margin="4"/>
+                <TextBox x:Name="StockBox" Grid.Row="8" Grid.Column="1"/>
+                <TextBlock Grid.Row="9" Grid.Column="0" Text="Действующая скидка, %" VerticalAlignment="Center" Margin="4"/>
+                <TextBox x:Name="DiscountBox" Grid.Row="9" Grid.Column="1"/>
+                <TextBlock Grid.Row="10" Grid.Column="0" Text="Размерный ряд" VerticalAlignment="Center" Margin="4"/>
+                <TextBox x:Name="SizeRangeBox" Grid.Row="10" Grid.Column="1"/>
+            </Grid>
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="Отмена" Background="#DCE8D5" Click="Cancel_Click"/>
+            <Button Content="Сохранить" Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

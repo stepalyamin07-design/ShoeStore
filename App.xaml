@@ -1,0 +1,15 @@
+<Application x:Class="ShoeStore.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ShoeStore.Services"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <local:ProductPhotoConverter x:Key="ProductPhotoConverter" />
+        <local:ProductCardBackgroundConverter x:Key="ProductCardBackgroundConverter" />
+        <local:DiscountVisibilityConverter x:Key="DiscountVisibilityConverter" />
+        <local:NoDiscountVisibilityConverter x:Key="NoDiscountVisibilityConverter" />
+        <local:DiscountedPriceConverter x:Key="DiscountedPriceConverter" />
+        <SolidColorBrush x:Key="Green" Color="#00FA9A" />
+        <SolidColorBrush x:Key="Lime" Color="#7FFF00" />
+    </Application.Resources>
+</Application>
